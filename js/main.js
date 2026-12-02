@@ -96,18 +96,32 @@ if (callBtn) {
 }
 
 // ----- Render Features using forEach-----
-const renderFeatures = () => {
-  if (!featureGrid) return;
-  services.forEach((service) => {
-    const card = document.createElement("article");
-    card.classList.add("feature-card");
-    card.innerHTML = `
-        <img src="${service.image}" alt="${service.title}" class="feature-img"
-        />
-        <h3 class="feature-title">${service.title}</h3>
-        <p class="feature-text">${service.text}</p>
-        `;
-    featureGrid.appendChild(card);
-  });
+// const renderFeatures = () => {
+//   if (!featureGrid) return;
+//   services.forEach((service) => {
+//     const card = document.createElement("article");
+//     card.classList.add("feature-card");
+//     card.innerHTML = `
+//         <img src="${service.image}" alt="${service.title}" class="feature-img"
+//         />
+//         <h3 class="feature-title">${service.title}</h3>
+//         <p class="feature-text">${service.text}</p>
+//         `;
+//     featureGrid.appendChild(card);
+//   });
+// };
+// renderFeatures();
+// -----Render Features using map-----
+const renderFeaturesMap = () => {
+  const cardsHTML = services.map(service => {
+    return`
+    <article class="feature-card">
+    <img src="${service.image}" alt="${service.title}" class="feature-img" />
+    <h3 class="feature-title">${service.title}</h3>
+    <p class="feature-text">${service.text}</p>
+    </article>
+    `;
+  }).join("");
+  featureGrid.innerHTML = cardsHTML;
 };
-renderFeatures();
+renderFeaturesMap();
